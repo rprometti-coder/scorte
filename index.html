@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scorte</title>
+<meta name="description" content="Scorte di casa, lista della spesa e storico prezzi">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Scorte">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="screen">
+  <div class="nav">
+    <button class="sync" id="sync" aria-label="Stato sincronizzazione"><span class="dot"></span><span>Avvio…</span></button>
+    <button id="btn-prices" aria-label="Storico prezzi"><svg class="i" viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/></svg></button>
+    <button id="btn-settings" aria-label="Impostazioni"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="12" r=".6" fill="currentColor"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><circle cx="16" cy="12" r=".6" fill="currentColor"/></svg></button>
+  </div>
+  <h1 class="large" id="title">Spesa</h1>
+  <div class="seg" role="tablist" id="seg">
+    <button role="tab" data-v="lista">Lista della spesa</button>
+    <button role="tab" data-v="dispensa">Dispensa</button>
+  </div>
+  <main id="view"></main>
+</div>
+<div class="toolbar"><div class="in">
+  <button class="add" id="btn-add"><span class="plus"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span id="add-label">Aggiungi</span></button>
+  <button class="pillbtn" id="btn-scan"><svg class="i" viewBox="0 0 24 24"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M14 8v8M17 8v8"/></svg>Scansiona</button>
+</div></div>
+<div id="layer"></div>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
